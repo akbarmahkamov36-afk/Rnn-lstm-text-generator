@@ -1,0 +1,28 @@
+# FRONTEND
+
+# index.html
+<!DOCTYPE html>
+<html>
+<head><title>LSTM</title></head>
+<body>
+<h1>Text Generator</h1>
+<input id="input" />
+<button onclick="generate()">Generate</button>
+<pre id="output"></pre>
+<script src="script.js"></script>
+</body>
+</html>
+
+# script.js
+async function generate() {
+    const text = document.getElementById("input").value;
+
+    const res = await fetch("http://localhost:5000/generate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text})
+    });
+
+    const data = await res.json();
+    document.getElementById("output").innerText = data.generated;
+}

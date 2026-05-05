@@ -1,0 +1,30 @@
+# DOCS
+
+# Dockerfile
+FROM python:3.10
+WORKDIR /app
+COPY backend/ /app
+RUN pip install flask torch
+CMD ["python","app.py"]
+
+# docker-compose.yml
+version: '3'
+services:
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+
+# .gitignore
+__pycache__/
+*.pyc
+model.pth
+
+# README.md
+# RNN/LSTM Text Generator
+
+Simple project using LSTM to generate text.
+
+Run:
+python backend/train.py
+python backend/app.py

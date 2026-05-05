@@ -1,0 +1,82 @@
+# BACKEND
+
+# model.py
+import torch
+import torch.nn as nn
+
+class LSTMModel(nn.Module):
+    def __init__(self, vocab_size, hidden_size=128, num_layers=2):
+        super().__init__()
+        self.embedding = nn.Embedding(vocab_size, hidden_size)
+        self.lstm = nn.LSTM(hidden_size, hidden_size, num_layers, batch_first=True)
+        self.fc = nn.Linear(hidden_size, vocab_size)
+
+    def forward(self, x, hidden=None):
+        x = self.embedding(x)
+        out, hidden = self.lstm(x, hidden)
+        out = self.fc(out[:, -1, :])
+        return out, hidden
+
+
+# train.py
+import torch
+from model import LSTMModel
+
+text = "hello world this is simple training text"
+chars = sorted(list(set(text)))
+
+stoi = {ch:i for i,ch in enumerate(chars)}
+itos = {i:ch for ch,i in stoi.items()}
+
+encoded = torch.tensor([stoi[c] for c in text])
+
+model = LSTMModel(len(chars))
+optimizer = torch.optim.Adam(model.parameters(), lr=0.003)
+loss_fn = torch.nn.CrossEntropyLoss()
+
+for epoch in range(5):
+    for i in range(len(encoded)-5):
+        x = encoded[i:i+5].unsqueeze(0)
+        y = encoded[i+5].unsqueeze(0)
+
+        out,_ = model(x)
+        loss = loss_fn(out, y)
+
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+
+torch.save((model.state_dict(), stoi, itos), "model.pth")
+
+
+# app.py
+from flask import Flask, request, jsonify
+import torch
+from model import LSTMModel
+
+app = Flask(__name__)
+
+state_dict, stoi, itos = torch.load("model.pth", map_location="cpu")
+model = LSTMModel(len(stoi))
+model.load_state_dict(state_dict)
+model.eval()
+
+def generate_text(start, length=50):
+    input_seq = torch.tensor([[stoi.get(c,0) for c in start]])
+    result = start
+
+    for _ in range(length):
+        out,_ = model(input_seq)
+        prob = torch.softmax(out, dim=1)
+        char_id = torch.multinomial(prob, 1).item()
+        result += itos[char_id]
+        input_seq = torch.tensor([[char_id]])
+
+    return result
+
+@app.route("/generate", methods=["POST"])
+def generate():
+    data = request.json
+    return jsonify({"generated": generate_text(data.get("text","hello"))})
+
+app.run()
