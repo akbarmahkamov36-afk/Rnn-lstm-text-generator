@@ -1,0 +1,228 @@
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+<body>
+
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;AI Text Generator&lt;/title&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin:0;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding:0;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background:#0f172a;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family:Arial, sans-serif;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color:white;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>display:flex;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content:center;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items:center;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>height:100vh;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width:90%;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width:700px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background:#1e293b;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding:30px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius:20px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow:0 0 20px rgba(0,0,0,0.4);</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align:center;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom:10px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>p{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align:center;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color:#94a3b8;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom:25px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>textarea{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width:100%;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>height:120px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border:none;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius:12px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding:15px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size:16px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>resize:none;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background:#334155;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color:white;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline:none;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>button{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width:100%;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top:20px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding:15px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border:none;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius:12px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background:#3b82f6;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color:white;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size:18px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor:pointer;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition:0.3s;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>button:hover{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background:#2563eb;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.output{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top:25px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background:#334155;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding:20px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius:12px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height:120px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>white-space:pre-wrap;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.label{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom:10px;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight:bold;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color:#cbd5e1;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;RNN / LSTM Text Generator&lt;/h1&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>AI-powered text generation using recurrent neural networks</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="label"&gt;Input Text&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;textarea id="input" placeholder="Enter starting text..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="generateText()"&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Generate Text</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="output" id="output"&gt;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>Generated text will appear here...</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">async function generateText(){</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const text = document.getElementById("input").value;</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const response = await fetch("http://localhost:5000/generate",{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>method:"POST",</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>headers:{</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Content-Type":"application/json"</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body:JSON.stringify({</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>text:text</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>})</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const data = await response.json();</p>
+<p class="p1"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("output").innerText = data.generated;</p>
+<p class="p1"><br></p>
+<p class="p1">}</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1"><br></p>
+<p class="p1">&lt;/html&gt;</p>
+
+</body>
+</html>
